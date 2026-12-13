@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mohanuuuu ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #ff9aaf, #ff69b4, #ffc0cb);
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 45px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    text-shadow: 2px 2px 12px #a00048;
+    margin: 18px 0;
+}
+
+.heart {
+    font-size: 50px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.25); }
+}
+
+.subtitle {
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 15px 0 25px;
+}
+
+button {
+    background: white;
+    color: #e91e63;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    margin: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #0003;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#surprise {
+    display: none;
+    max-width: 650px;
+    width: 100%;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid #ffffff80;
+    backdrop-filter: blur(8px);
+    line-height: 1.9;
+    font-size: 17px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gold {
+    color: #fff3a6;
+    font-weight: bold;
+    text-shadow: 0 0 10px gold;
+}
+
+.star {
+    position: fixed;
+    bottom: -30px;
+    color: #ffd700;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 0 0 8px gold, 0 0 18px gold;
+    animation: starFloat 6s linear forwards,
+               starTwinkle 1s ease-in-out infinite alternate;
+}
+
+@keyframes starFloat {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes starTwinkle {
+    from { filter: brightness(0.7); scale: 0.8; }
+    to { filter: brightness(1.8); scale: 1.3; }
+}
+
+#extra {
+    display: none;
+    margin-top: 20px;
+    color: #fff3a6;
+}
+
+.footer {
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>Happy Birthday<br>Mohanuuuu!</h1>
+
+    <p class="subtitle">
+        Today is all about YOU! 🎂<br>
+        You make my world more beautiful. ❤️
+    </p>
+
+    <button onclick="showSurprise()">
+        Click for Your Surprise 💌
+    </button>
+
+    <div id="surprise">
+
+        <h2 class="gold">My Dearest Mohanuuuuuu ❤️</h2>
+
+        <br>
+
+        Our relationship may not be perfect, and we might not always agree on everything.
+
+        There may be silly fights that lead to heated arguments,
+        misunderstandings, and lots of fights.
+
+        <br><br>
+
+        But at the end of every argument, all I need is
+        <span class="gold">YOU</span> by my side. ❤️
+
+        <br><br>
+
+        I love every little conversation of ours,
+        every silly moment, and every memory we create together.
+
+        <br><br>
+
+        I hope we continue creating many more beautiful memories,
+        laughing together, fighting over silly things,
+        and choosing each other every single time.
+
+        <br><br>
+
+        Finally, all I want to tell you is...
+
+        <br><br>
+
+        <span class="gold">
+        YOU ARE THE BEST THING THAT HAS EVER HAPPENED IN MY LIFE.
+        </span>
+
+        <br><br>
+
+        Happy Birthday, my Mohanuuuuuu! 🎂❤️
+
+        <br><br>
+
+        <span class="gold">
+        Lots of loveeeeeee youuuuuuu! 💋❤️✨
+        </span>
+
+        <br><br>
+
+        <button onclick="showLove()">
+            One More Thing ❤️
+        </button>
+
+        <p id="extra">
+            No matter how many silly fights we have,
+            I will always want you beside me.
+            You're my favourite person! ❤️🥹
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Made with endless love ❤️
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+function showLove() {
+    document.getElementById("extra").style.display = "block";
+}
+
+setInterval(() => {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const symbols = ["✦", "✧", "★", "✨", "⋆"];
+
+    star.innerHTML = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 6000);
+
+}, 350);
+</script>
+
+</body>
+</html>
